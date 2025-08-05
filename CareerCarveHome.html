@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerCarve Home</title>
+  <!-- Add Google Fonts for modern typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Global styles to remove all underlines */
+    * {
+      text-decoration: none !important;
+    }
+    a {
+      text-decoration: none !important;
+    }
+    body {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #222;
+      margin: 0;
+      padding: 0;
+      max-width: 430px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      min-height: 100vh;
+    }
+    .container {
+      padding: 0 0 70px 0;
+      background: linear-gradient(180deg, #f8f9ff 0%, #ffffff 100%);
+      min-height: 100vh;
+    }
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 8px 18px;
+      background: #fff;
+      border-bottom: 1px solid #e3f0ff;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e3f0ff url('https://randomuser.me/api/portraits/men/32.jpg') center/cover no-repeat;
+      border: 2px solid #1a5bb8;
+    }
+    .greeting {
+      flex: 1;
+      margin-left: 14px;
+      font-size: 1.1rem;
+      color: #1a5bb8;
+      font-weight: 600;
+    }
+    .top-icons {
+      display: flex;
+      gap: 16px;
+    }
+    .top-icon {
+      font-size: 1.3rem;
+      color: #1a5bb8;
+      background: #e3f0ff;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px #e3f0ff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .top-icon:hover {
+      background: #d1e7ff;
+    }
+    /* Profile Progress Card */
+    .profile-progress-card {
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      margin: 18px 18px 10px 18px;
+      border-radius: 18px;
+      padding: 18px 18px 14px 18px;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(161,140,209,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .profile-progress-info {
+      flex: 1;
+    }
+    .profile-progress-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .profile-progress-bar {
+      background: #fff;
+      border-radius: 8px;
+      height: 8px;
+      width: 100%;
+      margin: 8px 0 6px 0;
+      overflow: hidden;
+    }
+    .profile-progress-bar-inner {
+      background: linear-gradient(90deg, #1a5bb8, #764ba2);
+      height: 100%;
+      width: 70%;
+      border-radius: 8px;
+      transition: width 0.5s;
+    }
+    .profile-progress-cta {
+      background: #fff;
+      color: #764ba2;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      margin-left: 18px;
+      box-shadow: 0 2px 8px #e3f0ff;
+      transition: background 0.2s, color 0.2s;
+    }
+    .profile-progress-cta:hover {
+      background: #1a5bb8;
+      color: #fff;
+    }
+    /* Quick Stats */
+    .quick-stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 10px 0 10px 0;
+      padding: 0 10px;
+    }
+    .quick-stat {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #e3f0ff;
+      padding: 10px 12px;
+      text-align: center;
+      min-width: 70px;
+      color: #1a5bb8;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .quick-stat-icon {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+    /* Horizontal Icon Menu */
+    .icon-menu {
+      display: flex;
+      overflow-x: auto;
+      gap: 12px; /* reduced gap for more items to fit */
+      padding: 12px 8px 8px 8px; /* reduced side padding */
+      margin-bottom: 8px;
+      scrollbar-width: none;
+      position: relative;
+    }
+    .icon-menu::-webkit-scrollbar { display: none; }
+    .icon-menu-item {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px #e3f0ff;
+      padding: 10px 6px 6px 6px;
+      min-width: 68px; /* reduced min-width */
+      text-align: center;
+      color: #1a5bb8;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background 0.2s;
+      word-wrap: break-word;
+      overflow: hidden;
+    }
+    .icon-menu-item:hover {
+      background: #e3f0ff;
+    }
+    .icon-menu-icon {
+      font-size: 1.4rem;
+      margin-bottom: 2px;
+    }
+    /* Fade scroll indicator */
+    .icon-menu::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 32px;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(to left, #fff 80%, rgba(255,255,255,0));
+      display: block;
+    }
+    @media (max-width: 480px) {
+      .icon-menu-item {
+        min-width: 56px;
+        font-size: 0.8rem;
+        padding: 8px 2px 4px 2px;
+      }
+      .icon-menu {
+        gap: 8px;
+        padding: 10px 2px 6px 2px;
+      }
+    }
+    /* Mentors/Connections */
+    .mentors-section {
+      margin: 4px 18px 4px 18px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 2px 8px #e3f0ff;
+    }
+    .mentors-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1a5bb8;
+      margin-bottom: 6px;
+    }
+    .mentors-list {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .mentor-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e3f0ff;
+      border: 2px solid #1a5bb8;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    /* Upcoming Events/Tasks */
+    .events-section {
+      margin: 10px 18px 10px 18px;
+    }
+    .events-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1a5bb8;
+      margin-bottom: 6px;
+    }
+    .event-item {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #e3f0ff;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      color: #444;
+      font-size: 0.97rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .event-icon {
+      font-size: 1.2rem;
+      color: #1a5bb8;
+    }
+    /* Accordion Section */
+    .accordion-section {
+      margin: 10px 18px 10px 18px;
+    }
+    .accordion-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1a5bb8;
+      margin-bottom: 6px;
+    }
+    .accordion {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #e3f0ff;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #1a5bb8;
+      background: #f8f9ff;
+      border-bottom: 1px solid #e3f0ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .accordion-content {
+      padding: 10px 12px;
+      color: #444;
+      font-size: 0.97rem;
+      display: none;
+    }
+    .accordion.open .accordion-content {
+      display: block;
+    }
+    /* Horizontal Scroll Cards */
+    .scroll-cards-section {
+      margin: 10px 0 10px 0;
+      padding-left: 18px;
+    }
+    .scroll-cards-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1a5bb8;
+      margin-bottom: 6px;
+      margin-left: 2px;
+    }
+    .scroll-cards {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .scroll-cards::-webkit-scrollbar { display: none; }
+    .scroll-card {
+      min-width: 120px;
+      max-width: 140px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #e3f0ff;
+      padding: 10px 8px 8px 8px;
+      color: #1a5bb8;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .scroll-card img {
+      width: 100%;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .scroll-card:hover {
+      background: #e3f0ff;
+    }
+    /* Promo Banner */
+    .promo-banner {
+      margin: 18px 18px 10px 18px;
+      background: linear-gradient(90deg, #1a5bb8, #764ba2);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(26, 91, 184, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .promo-banner-icon {
+      font-size: 1.7rem;
+    }
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #fff;
+      border-top: 1px solid #e3f0ff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 56px;
+      z-index: 100;
+      box-shadow: 0 -2px 10px #e3f0ff;
+    }
+    .bottom-nav-item {
+      color: #1a5bb8;
+      font-size: 1.3rem;
+      text-align: center;
+      flex: 1;
+      text-decoration: none;
+      transition: color 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+    }
+    .bottom-nav-item.active {
+      color: #764ba2;
+    }
+    .bottom-nav-label {
+      font-size: 0.7rem;
+      margin-top: 2px;
+    }
+    .mba-guide-section {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(26,91,184,0.08);
+      padding: 18px 0 8px 0;
+    }
+    .mba-guide-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mba-card {
+      background: #f8f9ff;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px #e3f0ff;
+      overflow: hidden;
+      margin: 0 14px;
+      margin-bottom: 0;
+    }
+    .mba-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 12px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #e3f0ff 60%, #f0f5ff 100%);
+      font-weight: 600;
+      color: #1a5bb8;
+      font-size: 1rem;
+      border-bottom: 1px solid #e3f0ff;
+      user-select: none;
+    }
+    .mba-card-title {
+      flex: 1;
+    }
+    .mba-card-toggle {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+    .mba-card-summary {
+      padding: 10px 14px 10px 44px;
+      font-size: 0.97rem;
+      color: #444;
+      background: #f8f9ff;
+    }
+    .mba-card-content {
+      display: none;
+      padding: 12px 18px 16px 44px;
+      font-size: 0.96rem;
+      color: #333;
+      background: #fff;
+      border-top: 1px solid #e3f0ff;
+      animation: slideDown 0.3s;
+    }
+    .mba-card.open .mba-card-content {
+      display: block;
+    }
+    .mba-card.open .mba-card-toggle {
+      transform: rotate(180deg);
+    }
+    .mba-action-btn {
+      background: linear-gradient(135deg, #1a5bb8, #0f4a8f);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s;
+    }
+    .mba-action-btn:hover {
+      transform: translateY(-1px);
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mobile-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    .mobile-bottom-nav-inner {
+      background: #fff;
+      border-radius: 32px;
+      box-shadow: 0 4px 24px rgba(26,91,184,0.13);
+      display: flex;
+      gap: 36px;
+      padding: 10px 28px;
+      pointer-events: auto;
+      align-items: center;
+      min-width: 260px;
+      max-width: 340px;
+    }
+    .mobile-nav-icon {
+      font-size: 1.9rem;
+      color: #b0b8c9;
+      background: none;
+      border: none;
+      outline: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s, color 0.18s;
+      cursor: pointer;
+      position: relative;
+    }
+    .mobile-nav-icon.active {
+      background: linear-gradient(135deg, #e3f0ff 60%, #d1e7ff 100%);
+      color: #1a5bb8;
+      box-shadow: 0 2px 8px #e3f0ff;
+    }
+    .mobile-nav-icon:active {
+      background: #e3f0ff;
+    }
+    @media (max-width: 480px) {
+      .mobile-bottom-nav-inner {
+        min-width: 200px;
+        max-width: 98vw;
+        gap: 18px;
+        padding: 8px 8vw;
+      }
+      .mobile-nav-icon {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+      }
+    }
+    /* Remove web-like nav styles */
+    .bottom-nav, .bottom-nav-label { display: none !important; }
+    h1, h2, h3 {
+      font-weight: 700;
+      color: #1a5bb8;
+      margin-bottom: 0.5em;
+    }
+    .card, .profile-progress-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 24px;
+      margin: 24px 0;
+      color: #222;
+      transition: box-shadow 0.2s;
+    }
+    .card:hover, .profile-progress-card:hover {
+      box-shadow: 0 8px 32px rgba(76, 81, 255, 0.12);
+    }
+    .cta-btn {
+      background: #4f8cff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 36px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 2px 8px #e3f0ff;
+    }
+    .cta-btn:hover {
+      background: #2563eb;
+      transform: translateY(-2px) scale(1.03);
+    }
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      box-shadow: 0 2px 8px #e3f0ff;
+    }
+    .avatar {
+      border: 3px solid #4f8cff;
+      transition: border 0.2s;
+    }
+    .avatar:hover {
+      border: 3px solid #2563eb;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      color: #764ba2;
+      margin: 32px 0 12px 0;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    /* Add more spacing between sections */
+    .container > * {
+      margin-bottom: 28px;
+    }
+    /* Accessibility: focus styles */
+    a:focus, button:focus, .cta-btn:focus {
+      outline: 2px solid #764ba2;
+      outline-offset: 2px;
+    }
+    /* Responsive font size for mobile */
+    @media (max-width: 480px) {
+      body {
+        font-size: 1rem;
+      }
+      .card, .profile-progress-card {
+        padding: 16px;
+      }
+      .cta-btn {
+        padding: 12px 18px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="avatar"></div>
+      <div class="greeting">Hi, User 👋</div>
+      <div class="top-icons">
+        <div class="top-icon" title="Notifications">🔔</div>
+        <div class="top-icon" title="Settings">⚙️</div>
+      </div>
+    </div>
+
+    <!-- Mobile App Style Search Bar -->
+    <div class="mobile-search-bar">
+      <span class="mobile-search-icon">🔍</span>
+      <input type="text" class="mobile-search-input" placeholder="Search jobs, mentors, events..." />
+    </div>
+
+    <style>
+      .mobile-search-bar {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 10px #e3f0ff;
+        margin: 18px 18px 10px 18px;
+        padding: 10px 16px;
+        border: 2px solid #e3f0ff;
+      }
+      .mobile-search-icon {
+        font-size: 1.3rem;
+        color: #1a5bb8;
+        margin-right: 10px;
+      }
+      .mobile-search-input {
+        border: none;
+        outline: none;
+        font-size: 1.08rem;
+        flex: 1;
+        background: transparent;
+        color: #1a5bb8;
+        font-weight: 500;
+      }
+      .mobile-search-input::placeholder {
+        color: #8ba3d1;
+        font-weight: 400;
+      }
+    </style>
+
+    <!-- Profile Progress Card -->
+    <div class="profile-progress-card">
+      <div class="profile-progress-info">
+        <div class="profile-progress-title">Complete your profile</div>
+        <div class="profile-progress-bar">
+          <div class="profile-progress-bar-inner"></div>
+        </div>
+        <div style="font-size:0.95rem;">70% completed</div>
+      </div>
+      <button class="profile-progress-cta" onclick="window.location.href='ComingSoon.html?feature=Complete Profile'">Complete Now</button>
+    </div>
+
+    <!-- Quick Stats -->
+    <!-- (Removed: 1200 pts, 5 Badges, Mentors) -->
+
+    <!-- Menu Grid (2 rows, 3 columns) -->
+    <div class="menu-grid">
+      <a class="menu-card" href="ComingSoon.html?feature=Jobs"><span class="menu-icon">💼</span>Jobs</a>
+      <a class="menu-card" href="ComingSoon.html?feature=Events"><span class="menu-icon">📅</span>Events</a>
+      <a class="menu-card" href="ComingSoon.html?feature=Practice Tests"><span class="menu-icon">📝</span>Tests</a>
+      <a class="menu-card" href="ComingSoon.html?feature=Resume Builder"><span class="menu-icon">📄</span>Resume</a>
+      <a class="menu-card" href="ComingSoon.html?feature=Mentors"><span class="menu-icon">👨‍🏫</span>Mentors</a>
+      <a class="menu-card" href="ComingSoon.html?feature=Community"><span class="menu-icon">👥</span>Community</a>
+      <a class="menu-card" href="MBAGuide.html"><span class="menu-icon">📚</span>MBA Guide</a>
+    </div>
+    <style>
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px 18px;
+        justify-items: center;
+        padding: 8px 18px 18px 18px;
+        margin-bottom: 8px;
+      }
+      .menu-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px #e3f0ff;
+        padding: 18px 0 10px 0;
+        min-width: 110px;
+        max-width: 130px;
+        width: 100%;
+        text-align: center;
+        color: #1a5bb8;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: background 0.2s, box-shadow 0.2s;
+        word-break: break-word;
+      }
+      .menu-card:hover {
+        background: #e3f0ff;
+        box-shadow: 0 4px 16px #e3f0ff;
+      }
+      .menu-icon {
+        font-size: 2rem;
+        margin-bottom: 8px;
+      }
+      @media (max-width: 600px) {
+        .menu-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .menu-card {
+          min-width: 100px;
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+    <!-- Remove old icon-menu and additional-menu HTML/CSS -->
+
+    <!-- Mentors/Connections Section -->
+    <div class="mentors-section">
+      <div class="mentors-title">Recommended Mentors 👨‍🏫</div>
+      <div class="mentors-list">
+        <a href="ComingSoon.html?feature=Rahul Sharma Mentor" class="mentor-card">
+          <div class="mentor-avatar-container">
+            <img class="mentor-avatar" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Mentor 1">
+            <div class="mentor-status">Available</div>
+          </div>
+          <div class="mentor-info">
+            <div class="mentor-name">Rahul Sharma</div>
+            <div class="mentor-role">Senior Product Manager</div>
+            <div class="mentor-company">Google</div>
+            <div class="mentor-rating">⭐⭐⭐⭐⭐ 4.9</div>
+          </div>
+        </a>
+        <a href="ComingSoon.html?feature=Priya Patel Mentor" class="mentor-card">
+          <div class="mentor-avatar-container">
+            <img class="mentor-avatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Mentor 2">
+            <div class="mentor-status">Available</div>
+          </div>
+          <div class="mentor-info">
+            <div class="mentor-name">Priya Patel</div>
+            <div class="mentor-role">Strategy Consultant</div>
+            <div class="mentor-company">McKinsey</div>
+            <div class="mentor-rating">⭐⭐⭐⭐⭐ 4.8</div>
+          </div>
+        </a>
+        <a href="ComingSoon.html?feature=Amit Kumar Mentor" class="mentor-card">
+          <div class="mentor-avatar-container">
+            <img class="mentor-avatar" src="https://randomuser.me/api/portraits/men/33.jpg" alt="Mentor 3">
+            <div class="mentor-status">Available</div>
+          </div>
+          <div class="mentor-info">
+            <div class="mentor-name">Amit Kumar</div>
+            <div class="mentor-role">Investment Banker</div>
+            <div class="mentor-company">Goldman Sachs</div>
+            <div class="mentor-rating">⭐⭐⭐⭐⭐ 4.7</div>
+          </div>
+        </a>
+        <a href="ComingSoon.html?feature=Neha Singh Mentor" class="mentor-card">
+          <div class="mentor-avatar-container">
+            <img class="mentor-avatar" src="https://randomuser.me/api/portraits/women/28.jpg" alt="Mentor 4">
+            <div class="mentor-status">Available</div>
+          </div>
+          <div class="mentor-info">
+            <div class="mentor-name">Neha Singh</div>
+            <div class="mentor-role">Marketing Director</div>
+            <div class="mentor-company">Amazon</div>
+            <div class="mentor-rating">⭐⭐⭐⭐⭐ 4.9</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Placement Preparation Section -->
+    <div class="placement-prep-section">
+      <div class="placement-prep-title">Placement Success Hub 🎯</div>
+      <div class="placement-prep-cards">
+        <a href="ComingSoon.html?feature=Group Discussion Prep" class="prep-card">
+          <div class="prep-icon">🗣️</div>
+          <div class="prep-title">Group Discussion</div>
+          <div class="prep-desc">Master GD techniques, current topics, and leadership skills</div>
+        </a>
+        <a href="ComingSoon.html?feature=Interview Preparation" class="prep-card">
+          <div class="prep-icon">📝</div>
+          <div class="prep-title">Interview Prep</div>
+          <div class="prep-desc">Behavioral, technical, and case study interview strategies</div>
+        </a>
+        <a href="ComingSoon.html?feature=Aptitude Tests" class="prep-card">
+          <div class="prep-icon">📊</div>
+          <div class="prep-title">Aptitude Tests</div>
+          <div class="prep-desc">Quantitative, logical reasoning, and verbal ability practice</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Recommended Courses Section -->
+    <div class="courses-section">
+      <div class="courses-title">Premium Courses 💎</div>
+      <div class="courses-list">
+        <a href="ComingSoon.html?feature=Mock Interview Mastery" class="course-card">
+          <div class="course-header">
+            <div class="course-icon">🎤</div>
+            <div class="course-info">
+              <div class="course-name">Mock Interview Mastery</div>
+              <div class="course-price">₹1,999</div>
+            </div>
+          </div>
+          <div class="course-desc">5 mock interviews with industry experts + feedback</div>
+        </a>
+        <a href="ComingSoon.html?feature=Resume Discussion" class="course-card">
+          <div class="course-header">
+            <div class="course-icon">📄</div>
+            <div class="course-info">
+              <div class="course-name">Resume Discussion</div>
+              <div class="course-price">₹999</div>
+            </div>
+          </div>
+          <div class="course-desc">Resume review + optimization + ATS compatibility</div>
+        </a>
+        <a href="ComingSoon.html?feature=Expert 1-on-1 Session" class="course-card">
+          <div class="course-header">
+            <div class="course-icon">👨‍🏫</div>
+            <div class="course-info">
+              <div class="course-name">Expert 1-on-1 Session</div>
+              <div class="course-price">₹2,499</div>
+            </div>
+          </div>
+          <div class="course-desc">Personalized career guidance from industry leaders</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Exclusive Podcasts Section -->
+    <div class="podcasts-section">
+      <div class="podcasts-title">Exclusive Preparation Podcasts 🎧</div>
+      <div class="podcasts-list">
+        <a href="ComingSoon.html?feature=Internship Chronicles Podcast" class="podcast-card">
+          <div class="podcast-icon">🎓</div>
+          <div class="podcast-content">
+            <div class="podcast-title">Internship Chronicles</div>
+            <div class="podcast-desc">Real internship experiences from top companies</div>
+            <div class="podcast-duration">15 min</div>
+          </div>
+        </a>
+        <a href="ComingSoon.html?feature=Beyond the Degree Podcast" class="podcast-card">
+          <div class="podcast-icon">🚀</div>
+          <div class="podcast-content">
+            <div class="podcast-title">Beyond the Degree</div>
+            <div class="podcast-desc">Skills that matter more than your academic background</div>
+            <div class="podcast-duration">22 min</div>
+          </div>
+        </a>
+        <a href="ComingSoon.html?feature=Career Roadmaps Podcast" class="podcast-card">
+          <div class="podcast-icon">🗺️</div>
+          <div class="podcast-content">
+            <div class="podcast-title">Career Roadmaps</div>
+            <div class="podcast-desc">Step-by-step career progression in different domains</div>
+            <div class="podcast-duration">18 min</div>
+          </div>
+        </a>
+        <a href="ComingSoon.html?feature=Life in Corporate Podcast" class="podcast-card">
+          <div class="podcast-icon">🏢</div>
+          <div class="podcast-content">
+            <div class="podcast-title">Life in Corporate</div>
+            <div class="podcast-desc">Day-to-day reality of working in top companies</div>
+            <div class="podcast-duration">25 min</div>
+          </div>
+        </a>
+        <a href="ComingSoon.html?feature=Networking Secrets Podcast" class="podcast-card">
+          <div class="podcast-icon">💡</div>
+          <div class="podcast-content">
+            <div class="podcast-title">Networking Secrets</div>
+            <div class="podcast-desc">Building professional relationships that accelerate careers</div>
+            <div class="podcast-duration">20 min</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <style>
+      /* Updated Mentors Section */
+      .mentors-list {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 4px 0;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .mentors-list::-webkit-scrollbar {
+        display: none;
+      }
+      .mentor-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(26, 91, 184, 0.1);
+        padding: 16px;
+        min-width: 200px;
+        max-width: 220px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        border: 1px solid #e3f0ff;
+      }
+      .mentor-card:hover {
+        box-shadow: 0 6px 24px rgba(26, 91, 184, 0.15);
+        transform: translateY(-2px);
+      }
+      .mentor-avatar-container {
+        position: relative;
+        margin-bottom: 12px;
+      }
+      .mentor-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #e3f0ff;
+        border: 3px solid #1a5bb8;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .mentor-status {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        background: #4CAF50;
+        color: white;
+        font-size: 0.65rem;
+        padding: 2px 6px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      .mentor-info {
+        width: 100%;
+      }
+      .mentor-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1a5bb8;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mentor-role {
+        font-size: 0.8rem;
+        color: #666;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mentor-company {
+        font-size: 0.75rem;
+        color: #1a5bb8;
+        font-weight: 600;
+        margin-bottom: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mentor-rating {
+        font-size: 0.7rem;
+        color: #FF9800;
+        font-weight: 600;
+      }
+
+      /* Placement Preparation Section */
+      .placement-prep-section {
+        margin: 10px 18px 10px 18px;
+      }
+      .placement-prep-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #1a5bb8;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .placement-prep-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+      }
+      .prep-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #e3f0ff;
+        padding: 16px 12px;
+        text-align: center;
+        transition: box-shadow 0.2s, transform 0.2s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+      }
+      .prep-card:hover {
+        box-shadow: 0 4px 16px #e3f0ff;
+        transform: translateY(-2px);
+      }
+      .prep-icon {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+      }
+      .prep-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #1a5bb8;
+        margin-bottom: 6px;
+      }
+      .prep-desc {
+        font-size: 0.8rem;
+        color: #666;
+        line-height: 1.3;
+      }
+
+      /* Courses Section */
+      .courses-section {
+        margin: 10px 18px 10px 18px;
+      }
+      .courses-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #1a5bb8;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .courses-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .course-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #e3f0ff;
+        padding: 14px;
+        border-left: 4px solid #4f8cff;
+        transition: box-shadow 0.2s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+      }
+      .course-card:hover {
+        box-shadow: 0 4px 16px #e3f0ff;
+      }
+      .course-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .course-icon {
+        font-size: 1.5rem;
+      }
+      .course-info {
+        flex: 1;
+      }
+      .course-name {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #1a5bb8;
+        margin-bottom: 2px;
+      }
+      .course-price {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #4f8cff;
+      }
+      .course-desc {
+        font-size: 0.8rem;
+        color: #666;
+        line-height: 1.3;
+      }
+
+      /* Podcasts Section */
+      .podcasts-section {
+        margin: 10px 18px 80px 18px;
+      }
+      .podcasts-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #1a5bb8;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .podcasts-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .podcast-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #e3f0ff;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: box-shadow 0.2s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+      }
+      .podcast-card:hover {
+        box-shadow: 0 4px 16px #e3f0ff;
+      }
+      .podcast-icon {
+        font-size: 1.8rem;
+        flex-shrink: 0;
+      }
+      .podcast-content {
+        flex: 1;
+      }
+      .podcast-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #1a5bb8;
+        margin-bottom: 4px;
+      }
+      .podcast-desc {
+        font-size: 0.8rem;
+        color: #666;
+        line-height: 1.3;
+        margin-bottom: 4px;
+      }
+      .podcast-duration {
+        font-size: 0.75rem;
+        color: #999;
+        font-weight: 500;
+      }
+    </style>
+
+    <!-- Accordion Section -->
+    <div class="accordion-section">
+      <div class="accordion-title">My Plan</div>
+      <div class="accordion open">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Tasks <span>▼</span></div>
+        <div class="accordion-content">
+          <ul style="margin:0 0 0 16px;padding:0;font-size:0.97rem;">
+            <li>Update your resume</li>
+            <li>Book a 1:1 with a mentor</li>
+            <li>Apply to 3 jobs this week</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">Goals <span>▼</span></div>
+        <div class="accordion-content">
+          <ul style="margin:0 0 0 16px;padding:0;font-size:0.97rem;">
+            <li>Land an internship by July</li>
+            <li>Earn 2 new badges</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explore Career Roles Section -->
+    <div class="career-roles-section">
+      <div class="career-roles-title">Explore Career Roles 🚀</div>
+      <div class="career-roles-cards">
+        <div class="career-role-card">
+          <div class="role-icon">📈</div>
+          <div class="role-title">Marketing</div>
+          <div class="role-desc">Brand Management, Digital Marketing, Market Research, Product Marketing</div>
+        </div>
+        <div class="career-role-card">
+          <div class="role-icon">💰</div>
+          <div class="role-title">Finance</div>
+          <div class="role-desc">Corporate Finance, Investment Banking, Financial Analysis, Risk Management</div>
+        </div>
+        <div class="career-role-card">
+          <div class="role-icon">💼</div>
+          <div class="role-title">Consulting</div>
+          <div class="role-desc">Strategy Consulting, Management Consulting, Operations Consulting</div>
+        </div>
+        <div class="career-role-card">
+          <div class="role-icon">🏭</div>
+          <div class="role-title">Operations</div>
+          <div class="role-desc">Supply Chain, Logistics, Process Improvement, Project Management</div>
+        </div>
+        <div class="career-role-card">
+          <div class="role-icon">🖥️</div>
+          <div class="role-title">ISBA</div>
+          <div class="role-desc">Business Analytics, Data Science, Information Systems, Tech Consulting</div>
+        </div>
+        <div class="career-role-card">
+          <div class="role-icon">🤝</div>
+          <div class="role-title">HR</div>
+          <div class="role-desc">Talent Acquisition, Learning & Development, HR Business Partner</div>
+        </div>
+        <div class="career-role-card">
+          <div class="role-icon">🏢</div>
+          <div class="role-title">General Management</div>
+          <div class="role-desc">Leadership Programs, Business Development, P&L Management</div>
+        </div>
+      </div>
+    </div>
+    <style>
+      .career-roles-section {
+        margin: 10px 18px 10px 18px;
+      }
+      .career-roles-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #1a5bb8;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .career-roles-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 14px;
+      }
+      .career-role-card {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 8px #e3f0ff;
+        padding: 18px 14px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: box-shadow 0.2s, transform 0.2s;
+        cursor: pointer;
+        min-height: 140px;
+      }
+      .career-role-card:hover {
+        box-shadow: 0 4px 16px #e3f0ff;
+        transform: translateY(-2px) scale(1.03);
+      }
+      .role-icon {
+        font-size: 2rem;
+        margin-bottom: 8px;
+      }
+      .role-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #1a5bb8;
+        margin-bottom: 6px;
+        text-align: center;
+      }
+      .role-desc {
+        font-size: 0.92rem;
+        color: #444;
+        text-align: center;
+        line-height: 1.4;
+      }
+    </style>
+    <!-- Remove old Featured Jobs section -->
+    <!-- Horizontal Scroll Cards Section -->
+    <!-- (removed) -->
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+      <span class="promo-banner-icon">🎁</span>
+      <span>Get 1 month free premium! <a href="ComingSoon.html?feature=Premium" style="color:#fff;text-decoration:underline;">Upgrade now</a></span>
+    </div>
+
+    <!-- MBA Guide Section (Compact, Card-wise, Expandable) -->
+    <div class="mba-guide-section" style="margin: 18px 18px 80px 18px;">
+      <div class="mba-guide-title" style="font-size:1.15rem;font-weight:700;color:#1a5bb8;margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+        <span>📚</span> MBA Guide
+      </div>
+      <div class="mba-guide-cards">
+        <!-- Card 1: Basic MBA Concepts -->
+        <div class="mba-card">
+          <div class="mba-card-header" onclick="toggleMBA(this)">
+            <span class="mba-card-icon">📖</span>
+            <span class="mba-card-title">Basic MBA Concepts</span>
+            <span class="mba-card-toggle">▼</span>
+          </div>
+          <div class="mba-card-summary">Key specializations & frameworks for every MBA student.</div>
+          <div class="mba-card-content">
+            <ul>
+              <li><b>Specializations:</b> Marketing, Finance, HR, Operations, IT</li>
+              <li><b>Frameworks:</b> SWOT, Porter's 5 Forces, BCG Matrix, Value Chain, 4Ps</li>
+              <li><b>Tip:</b> Focus on practical application, not just theory.</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Card 2: Placement Preparation -->
+        <div class="mba-card">
+          <div class="mba-card-header" onclick="toggleMBA(this)">
+            <span class="mba-card-icon">🎯</span>
+            <span class="mba-card-title">Placement Prep</span>
+            <span class="mba-card-toggle">▼</span>
+          </div>
+          <div class="mba-card-summary">Resume, networking, and interview essentials for placements.</div>
+          <div class="mba-card-content">
+            <ul>
+              <li><b>Resume:</b> Quantify achievements, tailor for each role.</li>
+              <li><b>Networking:</b> Alumni, events, LinkedIn, case competitions.</li>
+              <li><b>Interview:</b> STAR answers, company research, mock interviews.</li>
+            </ul>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="ComingSoon.html?feature=Resume Builder" class="mba-action-btn">📄 Build Resume</a>
+              <a href="ComingSoon.html?feature=Mock Interview" class="mba-action-btn">🎤 Mock Interview</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3: GD Prep Guide -->
+        <div class="mba-card">
+          <div class="mba-card-header" onclick="toggleMBA(this)">
+            <span class="mba-card-icon">🗣️</span>
+            <span class="mba-card-title">GD Prep Guide</span>
+            <span class="mba-card-toggle">▼</span>
+          </div>
+          <div class="mba-card-summary">Roles, topics, and do's & don'ts for group discussions.</div>
+          <div class="mba-card-content">
+            <ul>
+              <li><b>Roles:</b> Initiator, Moderator, Summarizer, Supporter, Challenger</li>
+              <li><b>Topics:</b> Business, Social, Tech, Economic, Current Affairs</li>
+              <li><b>Do's:</b> Listen, speak clearly, support with examples</li>
+              <li><b>Don'ts:</b> Dominate, interrupt, go off-topic</li>
+            </ul>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="ComingSoon.html?feature=GD Practice" class="mba-action-btn">🎤 Practice GD</a>
+              <a href="ComingSoon.html?feature=GD Tips" class="mba-action-btn">💡 GD Tips</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4: Additional Resources -->
+        <div class="mba-card">
+          <div class="mba-card-header" onclick="toggleMBA(this)">
+            <span class="mba-card-icon">🌐</span>
+            <span class="mba-card-title">Additional Resources</span>
+            <span class="mba-card-toggle">▼</span>
+          </div>
+          <div class="mba-card-summary">Top books, online courses, and expert help for MBAs.</div>
+          <div class="mba-card-content">
+            <ul>
+              <li><b>Books:</b> The Personal MBA, Case Interview Secrets, HBR</li>
+              <li><b>Online:</b> LinkedIn Learning, Coursera, YouTube, podcasts</li>
+            </ul>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="ComingSoon.html?feature=Study Materials" class="mba-action-btn">📚 Study Materials</a>
+              <a href="ComingSoon.html?feature=Expert Guidance" class="mba-action-btn">👨‍🏫 Expert Help</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .mba-guide-section {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 20px rgba(26,91,184,0.08);
+        padding: 18px 0 8px 0;
+      }
+      .mba-guide-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .mba-card {
+        background: #f8f9ff;
+        border-radius: 14px;
+        box-shadow: 0 2px 8px #e3f0ff;
+        overflow: hidden;
+        margin: 0 14px;
+        margin-bottom: 0;
+      }
+      .mba-card-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 12px;
+        cursor: pointer;
+        background: linear-gradient(90deg, #e3f0ff 60%, #f0f5ff 100%);
+        font-weight: 600;
+        color: #1a5bb8;
+        font-size: 1rem;
+        border-bottom: 1px solid #e3f0ff;
+        user-select: none;
+      }
+      .mba-card-title {
+        flex: 1;
+      }
+      .mba-card-toggle {
+        font-size: 1.1rem;
+        transition: transform 0.2s;
+      }
+      .mba-card-summary {
+        padding: 10px 14px 10px 44px;
+        font-size: 0.97rem;
+        color: #444;
+        background: #f8f9ff;
+      }
+      .mba-card-content {
+        display: none;
+        padding: 12px 18px 16px 44px;
+        font-size: 0.96rem;
+        color: #333;
+        background: #fff;
+        border-top: 1px solid #e3f0ff;
+        animation: slideDown 0.3s;
+      }
+      .mba-card.open .mba-card-content {
+        display: block;
+      }
+      .mba-card.open .mba-card-toggle {
+        transform: rotate(180deg);
+      }
+      .mba-action-btn {
+        background: linear-gradient(135deg, #1a5bb8, #0f4a8f);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 7px 14px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform 0.2s;
+      }
+      .mba-action-btn:hover {
+        transform: translateY(-1px);
+      }
+      @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+    <script>
+      function toggleMBA(header) {
+        var card = header.parentElement;
+        card.classList.toggle('open');
+      }
+    </script>
+  </div>
+
+  <!-- Mobile App Style Bottom Navigation -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-nav-inner">
+      <button class="mobile-nav-icon active" onclick="setActiveNav(0); window.scrollTo({top:0,behavior:'smooth'});" title="Home">🏠</button>
+      <button class="mobile-nav-icon" onclick="setActiveNav(1); document.querySelector('.mba-guide-section').scrollIntoView({behavior:'smooth'});" title="MBA Guide">📚</button>
+      <button class="mobile-nav-icon" onclick="setActiveNav(2); window.location.href='ComingSoon.html?feature=Alerts';" title="Alerts">🔔</button>
+      <button class="mobile-nav-icon" onclick="setActiveNav(3); window.location.href='ComingSoon.html?feature=Profile';" title="Profile">👤</button>
+    </div>
+  </div>
+</body>
+</html>

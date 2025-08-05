@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming Soon - CareerCarve</title>
+  <!-- Add Google Fonts for modern typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 0;
+      max-width: 430px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: linear-gradient(180deg, #f8f9ff 0%, #ffffff 100%);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      margin: 20px;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #1a5bb8;
+      letter-spacing: 0.5px;
+    }
+    .coming-soon-icon {
+      font-size: 4.5rem;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+    }
+    .title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1a5bb8;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+    .message {
+      font-size: 1.1rem;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+    .back-button {
+      background: linear-gradient(135deg, #4f8cff, #2563eb);
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(79, 140, 255, 0.3);
+      letter-spacing: 0.3px;
+    }
+    .back-button:hover {
+      background: linear-gradient(135deg, #2563eb, #1a5bb8);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(79, 140, 255, 0.4);
+    }
+    .feature-name {
+      background: linear-gradient(135deg, #e3f0ff, #d1e7ff);
+      color: #1a5bb8;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      display: inline-block;
+      box-shadow: 0 2px 8px #e3f0ff;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+    }
+    /* Mobile responsive */
+    @media (max-width: 480px) {
+      .container {
+        padding: 24px 20px;
+        margin: 16px;
+      }
+      .logo {
+        font-size: 2rem;
+      }
+      .coming-soon-icon {
+        font-size: 4rem;
+      }
+      .title {
+        font-size: 1.6rem;
+      }
+      .message {
+        font-size: 1rem;
+      }
+      .back-button {
+        padding: 12px 28px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">CareerCarve 🎓</div>
+    <div class="coming-soon-icon">🚧</div>
+    <div class="feature-name" id="feature-name">Feature</div>
+    <div class="title">Coming Soon!</div>
+    <div class="message">
+      We're working hard to bring you this amazing feature. 
+      It will be available in a future update.
+      <br><br>
+      Stay tuned for more exciting developments!
+    </div>
+    <a href="CareerCarveHome.html" class="back-button">← Back to Home</a>
+  </div>
+
+  <script>
+    // Get the feature name from URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const feature = urlParams.get('feature');
+    if (feature) {
+      document.getElementById('feature-name').textContent = feature;
+      document.title = `${feature} - Coming Soon - CareerCarve`;
+    }
+  </script>
+</body>
+</html> 
